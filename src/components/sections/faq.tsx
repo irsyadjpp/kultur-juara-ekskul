@@ -28,20 +28,26 @@ export function FaqSection() {
     ]
 
     return (
-        <section className="py-24 bg-background">
-            <div className="container mx-auto px-4 max-w-3xl">
-                <h2 className="text-4xl font-black font-headline text-center mb-12 uppercase">
-                    FAQ
-                </h2>
+        <section className="py-24 bg-background relative overflow-hidden">
+            <div className="absolute bottom-0 right-0 w-[30vw] h-[30vh] bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
 
-                <Accordion type="single" collapsible className="space-y-4">
+            <div className="container mx-auto px-4 max-w-4xl relative z-10">
+                <div className="flex flex-col items-center mb-16">
+                    <h2 className="text-5xl md:text-6xl font-black font-headline text-center uppercase tracking-tighter italic">
+                        FREQUENTLY ASKED <span className="inline-block bg-gradient-sport">QUESTIONS</span>
+                    </h2>
+                </div>
+
+                <Accordion type="single" collapsible className="grid grid-cols-1 md:grid-cols-2 gap-6 space-y-0">
                     {items.map((item, index) => (
-                        <AccordionItem key={index} value={`item-${index}`} className="bg-secondary rounded-3xl border-none px-6">
-                            <AccordionTrigger className="text-lg font-bold py-6 hover:no-underline hover:text-primary text-left">
+                        <AccordionItem key={index} value={`item-${index}`} className="group bg-card/50 backdrop-blur-sm rounded-[2rem] border border-primary/10 px-8 hover-glow-sport transition-all duration-300">
+                            <AccordionTrigger className="text-lg font-black font-headline py-8 hover:no-underline text-left uppercase tracking-tight data-[state=open]:text-primary transition-colors">
                                 {item.q}
                             </AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground text-lg pb-6 leading-relaxed">
-                                {item.a}
+                            <AccordionContent className="text-muted-foreground text-lg pb-8 leading-relaxed font-medium">
+                                <div className="pt-2 border-t border-primary/5">
+                                    {item.a}
+                                </div>
                             </AccordionContent>
                         </AccordionItem>
                     ))}

@@ -1,30 +1,38 @@
 
 'use client';
 
-import { useState, useMemo, useEffect } from "react";
-import {
-    ShieldCheck, UserCog, Key, Plus,
-    Search, Filter, MoreHorizontal, Lock,
-    Unlock, Mail, RefreshCw, Smartphone,
-    Trash2, BadgeCheck, LayoutGrid, CircleUser,
-    UserPlus, Loader2, Crown
-} from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import { cn } from "@/lib/utils";
+import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 import { collection } from 'firebase/firestore';
-import { useFirestore, useCollection, useMemoFirebase, useUser } from '@/firebase';
-import { inviteUser, updateUser, deleteUser } from './actions';
+import {
+    BadgeCheck,
+    Key,
+    LayoutGrid,
+    Loader2,
+    Lock,
+    MoreHorizontal,
+    Plus,
+    RefreshCw,
+    Search,
+    ShieldCheck,
+    Smartphone,
+    Trash2,
+    UserCog,
+    UserPlus
+} from "lucide-react";
+import { useMemo, useState } from "react";
+import { deleteUser, inviteUser, updateUser } from './actions';
 
 const ROLES = [
     { id: "SUPER_ADMIN", label: "Super Admin", color: "text-purple-500 border-purple-500/30 bg-purple-500/10", desc: "Ultimate system control." },
@@ -149,7 +157,7 @@ export default function UserManagementPage() {
             {/* --- STATS BAR --- */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 shrink-0">
                 <Card className="bg-card border rounded-[28px] p-5 flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-2xl bg-secondary flex items-center justify-center text-muted-foreground">
+                    <div className="h-12 w-12 rounded-2xl bg-secondary flex items-center justify-center text-secondary-foreground">
                         <ShieldCheck className="w-6 h-6" />
                     </div>
                     <div>
@@ -184,7 +192,7 @@ export default function UserManagementPage() {
                     <div className="flex gap-2 overflow-x-auto w-full md:w-auto p-1 no-scrollbar">
                         <button
                             onClick={() => setRoleFilter("ALL")}
-                            className={cn("px-6 h-10 rounded-full text-sm font-bold transition-all border", roleFilter === "ALL" ? "bg-secondary text-foreground border-border" : "border-transparent text-muted-foreground hover:text-foreground")}
+                            className={cn("px-6 h-10 rounded-full text-sm font-bold transition-all border", roleFilter === "ALL" ? "bg-secondary text-foreground border-border" : "border-transparent text-foreground/60 hover:text-foreground")}
                         >
                             All Users
                         </button>
@@ -224,7 +232,7 @@ export default function UserManagementPage() {
                                     <div className="flex justify-between items-start mb-6">
                                         <Avatar className="h-16 w-16 border-2 shadow-sm">
                                             <AvatarImage src={user.avatar} />
-                                            <AvatarFallback className="bg-secondary font-bold text-muted-foreground text-xl">{user.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
+                                            <AvatarFallback className="bg-secondary font-black text-secondary-foreground text-xl">{user.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
                                         </Avatar>
                                         <div className="text-right">
                                             {user.status === 'ACTIVE' ? (
@@ -274,7 +282,7 @@ export default function UserManagementPage() {
                                 <div className="absolute inset-0 bg-[url('/images/grid-pattern.png')] opacity-5 pointer-events-none"></div>
                                 <Avatar className="h-24 w-24 border-4 border-background shadow-2xl mb-3">
                                     <AvatarImage src={selectedUser.avatar} />
-                                    <AvatarFallback className="bg-secondary text-2xl font-black text-muted-foreground">{selectedUser.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
+                                    <AvatarFallback className="bg-secondary text-2xl font-black text-secondary-foreground">{selectedUser.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
                                 </Avatar>
                                 <h2 className="text-2xl font-black text-foreground">{selectedUser.name}</h2>
                                 <p className="text-muted-foreground text-sm font-mono">{selectedUser.email}</p>
@@ -283,7 +291,7 @@ export default function UserManagementPage() {
                             <div className="p-8 space-y-8 flex-1">
                                 <div className="bg-secondary p-4 rounded-2xl border flex justify-between items-center">
                                     <div>
-                                        <p className="text-xs font-bold text-muted-foreground uppercase">Account Status</p>
+                                        <p className="text-xs font-bold text-secondary-foreground uppercase">Account Status</p>
                                         <p className={cn("font-bold text-sm", selectedUser.status === 'ACTIVE' ? "text-green-600" : "text-red-600")}>
                                             {selectedUser.status}
                                         </p>
@@ -383,6 +391,6 @@ export default function UserManagementPage() {
                     </form>
                 </DialogContent>
             </Dialog>
-        </div>
+        </div >
     );
 }

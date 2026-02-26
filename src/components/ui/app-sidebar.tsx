@@ -225,7 +225,7 @@ export function AppSidebar({ onLogout, user, ...props }: React.ComponentProps<ty
                 <div className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
                     <Avatar className="h-10 w-10 rounded-xl border cursor-pointer hover:border-primary transition-colors">
                         <AvatarImage src={currentUser.avatar} />
-                        <AvatarFallback className="bg-secondary font-bold text-muted-foreground">KJ</AvatarFallback>
+                        <AvatarFallback className="bg-secondary font-black text-secondary-foreground">KJ</AvatarFallback>
                     </Avatar>
                     <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                         <span className="truncate font-bold text-foreground">{currentUser.name}</span>
@@ -268,13 +268,13 @@ function NavGroup({ label, items, currentPath, subGroup }: { label: string, item
                                     "h-12 rounded-full px-3 justify-start transition-all duration-300 font-bold text-sm group/btn",
                                     isActive
                                         ? "bg-primary text-white shadow-[0_4px_14px_0_hsl(var(--primary)/0.3)]"
-                                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                                        : "text-foreground hover:bg-secondary font-bold"
                                 )}
                             >
                                 <Link href={item.url} className="flex items-center w-full">
                                     <div className={cn(
                                         "w-8 h-8 rounded-lg flex items-center justify-center mr-3 transition-all duration-300",
-                                        isActive ? "bg-background/20" : "bg-secondary text-muted-foreground group-hover/btn:text-foreground"
+                                        isActive ? "bg-background/20" : "bg-secondary text-foreground group-hover/btn:text-foreground font-bold"
                                     )}>
                                         <item.icon className="size-5" />
                                     </div>

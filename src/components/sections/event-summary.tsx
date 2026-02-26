@@ -39,7 +39,7 @@ export function EventSummarySection() {
                                 <p className="text-4xl font-black font-headline text-accent">
                                     OTOMATIS <span className="text-lg text-muted-foreground font-medium">via QRIS/VA</span>
                                 </p>
-                                <p className="text-sm text-muted-foreground mt-1 bg-secondary w-fit px-3 py-1 rounded-full">
+                                <p className="text-sm text-secondary-foreground font-bold mt-2 bg-secondary/50 w-fit px-3 py-1 rounded-full border border-primary/20">
                                     Bebaskan sekolah dari kerumitan menagih iuran bulanan.
                                 </p>
                             </div>
@@ -53,8 +53,8 @@ export function EventSummarySection() {
                             <CalendarClock className="w-6 h-6 text-primary" />
                         </div>
                         <div className="z-10 mt-auto">
-                            <h4 className="text-2xl font-black font-headline mb-2">Kurikulum & e-Rapor</h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
+                            <h4 className="text-2xl font-black font-headline mb-2 text-secondary-foreground">Kurikulum & e-Rapor</h4>
+                            <p className="text-sm text-secondary-foreground/80 leading-relaxed font-bold">
                                 Konversi otomatis metrik lapangan menjadi narasi dan predikat e-Rapor berstandar Diknas (A/B/C) yang siap dikirim ke orang tua.
                             </p>
                         </div>

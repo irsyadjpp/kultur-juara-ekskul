@@ -1,117 +1,117 @@
 
 'use client';
 
-import { useState, useEffect, type ReactNode } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { getSession, logout, signIntegrityPact } from '../actions';
-import { Loader2 } from 'lucide-react';
-import { IntegrityPactModal } from '@/components/admin/integrity-pact-modal';
-import { Toaster } from "@/components/ui/toaster";
-import { NotificationBell } from '@/components/admin/notification-bell';
 import { AdminBackground } from "@/components/admin/admin-background";
-import { Separator } from '@/components/ui/separator';
-import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar"
+import { IntegrityPactModal } from '@/components/admin/integrity-pact-modal';
+import { NotificationBell } from '@/components/admin/notification-bell';
 import { AppSidebar } from '@/components/ui/app-sidebar';
+import { Separator } from '@/components/ui/separator';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/toaster";
 import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState, type ReactNode } from 'react';
+import { getSession, logout, signIntegrityPact } from '../actions';
 
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
-  const { toast } = useToast();
-  const [session, setSession] = useState<any | null>(null);
-  const [loading, setLoading] = useState(true);
-  const pathname = usePathname();
-  const router = useRouter();
+    const { toast } = useToast();
+    const [session, setSession] = useState<any | null>(null);
+    const [loading, setLoading] = useState(true);
+    const pathname = usePathname();
+    const router = useRouter();
 
-  useEffect(() => {
-    const checkSession = async () => {
-      const currentSession = await getSession();
+    useEffect(() => {
+        const checkSession = async () => {
+            const currentSession = await getSession();
 
-      if (!currentSession?.isLoggedIn) {
-        router.push('/login');
-        return;
-      }
+            if (!currentSession?.isLoggedIn) {
+                router.push('/login');
+                return;
+            }
 
-      // RBAC Check: Prevent Athletes and Guests from accessing Admin Area
-      if (currentSession.role === 'ATHLETE') {
-        router.push('/athletes/dashboard');
-        return;
-      }
+            // RBAC Check: Prevent Athletes and Guests from accessing Admin Area
+            if (currentSession.role === 'ATHLETE') {
+                router.push('/athletes/dashboard');
+                return;
+            }
 
-      if (currentSession.role === 'GUEST') {
-        router.push('/guests/waiting-room');
-        return;
-      }
+            if (currentSession.role === 'GUEST') {
+                router.push('/guests/waiting-room');
+                return;
+            }
 
-      setSession(currentSession);
-      setLoading(false);
+            setSession(currentSession);
+            setLoading(false);
+        };
+
+        checkSession();
+    }, [pathname, router]);
+
+    const handlePactComplete = async () => {
+        await signIntegrityPact();
+        const updatedSession = { ...session, isOnboarded: true };
+        setSession(updatedSession);
     };
 
-    checkSession();
-  }, [pathname, router]);
+    const handleLogout = async () => {
+        await logout();
+        setSession(null);
+        toast({ title: "Logout Berhasil" });
+        router.push('/');
+    };
 
-  const handlePactComplete = async () => {
-    await signIntegrityPact();
-    const updatedSession = { ...session, isOnboarded: true };
-    setSession(updatedSession);
-  };
+    if (loading) {
+        return (
+            <div className="min-h-screen w-full flex items-center justify-center bg-background">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+        );
+    }
 
-  const handleLogout = async () => {
-    await logout();
-    setSession(null);
-    toast({ title: "Logout Berhasil" });
-    router.push('/');
-  };
+    if (!session?.isLoggedIn) {
+        // Should be handled by useEffect redirect, but as a fallback.
+        return null;
+    }
 
-  if (loading) {
+    // Show integrity pact modal if not onboarded (for non-guests)
+    if (!session.isOnboarded) {
+        return (
+            <IntegrityPactModal
+                isOpen={true}
+                userName={session.name}
+                onComplete={handlePactComplete}
+            />
+        );
+    }
+
+    // Full admin layout for authenticated, onboarded, non-guest users
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
+        <SidebarProvider defaultOpen={true}>
+            <AppSidebar user={session} onLogout={handleLogout} className="z-50" />
+            <SidebarInset className="relative flex flex-col min-h-screen bg-transparent overflow-hidden">
+                <div className="fixed inset-0 -z-50 pointer-events-none">
+                    <AdminBackground />
+                </div>
+                <header className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 bg-background/80 backdrop-blur-md border-b border-border sticky top-0 z-40 transition-all">
+                    <div className="flex items-center gap-2">
+                        <SidebarTrigger className="text-foreground hover:bg-secondary rounded-full w-10 h-10 transition-all" />
+                        <Separator orientation="vertical" className="mr-2 h-4" />
+                        <span className="text-sm font-black text-foreground hidden md:block tracking-widest uppercase font-headline">
+                            KULTUR JUARA | ADMIN
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <NotificationBell />
+                    </div>
+                </header>
+                <div className="flex-1 overflow-auto relative z-10 scroll-smooth">
+                    <div className="p-4 md:p-6 lg:p-8">
+                        {children}
+                    </div>
+                </div>
+                <Toaster />
+            </SidebarInset>
+        </SidebarProvider>
     );
-  }
-
-  if (!session?.isLoggedIn) {
-    // Should be handled by useEffect redirect, but as a fallback.
-    return null;
-  }
-
-  // Show integrity pact modal if not onboarded (for non-guests)
-  if (!session.isOnboarded) {
-    return (
-      <IntegrityPactModal
-        isOpen={true}
-        userName={session.name}
-        onComplete={handlePactComplete}
-      />
-    );
-  }
-
-  // Full admin layout for authenticated, onboarded, non-guest users
-  return (
-    <SidebarProvider defaultOpen={true}>
-      <AppSidebar user={session} onLogout={handleLogout} className="z-50" />
-      <SidebarInset className="relative flex flex-col min-h-screen bg-transparent overflow-hidden">
-        <div className="fixed inset-0 -z-50 pointer-events-none">
-          <AdminBackground />
-        </div>
-        <header className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 bg-background/80 backdrop-blur-md border-b border-border sticky top-0 z-40 transition-all">
-          <div className="flex items-center gap-2">
-            <SidebarTrigger className="text-muted-foreground hover:text-foreground hover:bg-secondary rounded-full w-10 h-10 transition-all" />
-            <Separator orientation="vertical" className="mr-2 h-4" />
-            <span className="text-sm font-black text-foreground hidden md:block tracking-widest uppercase font-headline">
-              KULTUR JUARA | ADMIN
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <NotificationBell />
-          </div>
-        </header>
-        <div className="flex-1 overflow-auto relative z-10 scroll-smooth">
-          <div className="p-4 md:p-6 lg:p-8">
-            {children}
-          </div>
-        </div>
-        <Toaster />
-      </SidebarInset>
-    </SidebarProvider>
-  );
 }

@@ -18,7 +18,7 @@ export default function TermsAndConditionsPage() {
             <div className="container mx-auto max-w-5xl px-4 py-16 sm:py-24 relative z-10">
 
                 <div className="mb-12 flex flex-col items-center text-center">
-                    <Button asChild variant="ghost" className="mb-8 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-xl transition-all self-start md:self-auto">
+                    <Button asChild variant="ghost" className="mb-8 text-foreground/80 hover:text-foreground hover:bg-secondary/50 rounded-xl transition-all self-start md:self-auto">
                         <Link href="/">
                             <ArrowLeft className="w-4 h-4 mr-2" />
                             Kembali
@@ -28,7 +28,7 @@ export default function TermsAndConditionsPage() {
                         <Scale className="w-8 h-8 sm:w-10 sm:h-10" />
                     </div>
                     <h1 className="text-4xl sm:text-6xl font-black font-headline tracking-tighter mb-4 text-foreground uppercase">
-                        Syarat & <span className="inline-block text-transparent bg-gradient-sport">Ketentuan</span>
+                        Syarat & <span className="inline-block bg-gradient-sport">Ketentuan</span>
                     </h1>
                     <div className="inline-block mt-2 px-4 py-1.5 bg-accent/20 text-accent-foreground dark:text-accent font-bold rounded-full text-sm tracking-widest uppercase border border-accent/30 shadow-[0_0_15px_rgba(255,190,0,0.1)]">
                         Berlaku Efektif: Februari 2026
@@ -55,11 +55,11 @@ export default function TermsAndConditionsPage() {
                                     { title: "Pengguna", desc: "Orang Tua/Wali Sah dari siswa yang terdaftar." },
                                     { title: "Sekolah Mitra", desc: "Institusi pendidikan / GOR yang bekerja sama." }
                                 ].map((item, i) => (
-                                    <div key={i} className="p-5 rounded-2xl bg-secondary/30 border border-secondary/50 hover-glow-sport transition-all duration-300">
+                                    <div key={i} className="p-5 rounded-2xl bg-secondary/10 border border-secondary/20 hover-glow-sport transition-all duration-300">
                                         <h4 className="font-bold text-foreground mb-2 flex items-center gap-2">
                                             <div className="w-2 h-2 rounded-full bg-accent" /> {item.title}
                                         </h4>
-                                        <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                                        <p className="text-sm text-foreground/80 leading-relaxed font-medium">{item.desc}</p>
                                     </div>
                                 ))}
                             </div>
@@ -122,7 +122,7 @@ export default function TermsAndConditionsPage() {
                         <div className="mt-12 pt-8 border-t flex flex-col items-center">
                             <h3 className="font-headline font-bold text-primary mb-3">Pusat Bantuan & Komplain</h3>
                             <div className="flex flex-wrap gap-4 justify-center">
-                                <a href="#" className="px-4 py-2 bg-secondary/30 rounded-full font-bold text-sm hover-glow-primary transition-all">support@kulturjuara.id</a>
+                                <a href="mailto:support@kulturjuara.org" className="px-4 py-2 bg-secondary/30 rounded-full font-bold text-sm hover-glow-primary transition-all">support@kulturjuara.org</a>
                                 <a href="#" className="px-4 py-2 bg-secondary/30 rounded-full font-bold text-sm hover-glow-primary transition-all">+62 811-234-5678</a>
                                 <a href="#" className="px-4 py-2 bg-primary text-white rounded-full font-bold text-sm hover-glow-primary transition-all shadow-m3-1">Portal Helpdesk</a>
                             </div>

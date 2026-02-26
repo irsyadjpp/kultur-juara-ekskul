@@ -228,7 +228,7 @@ export default function AdminProfilePage() {
                                 >
                                     <Avatar className="w-40 h-40 border-4 border-secondary shadow-xl transition-all group-hover:border-primary ring-2 ring-primary/10">
                                         <AvatarImage src={avatarPreview || ''} className="object-cover" />
-                                        <AvatarFallback className="text-4xl font-black bg-secondary text-muted-foreground">
+                                        <AvatarFallback className="text-4xl font-black bg-secondary text-secondary-foreground">
                                             {initials}
                                         </AvatarFallback>
                                     </Avatar>

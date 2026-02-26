@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
             <div className="container mx-auto max-w-5xl px-4 py-16 sm:py-24 relative z-10">
 
                 <div className="mb-12 flex flex-col items-center text-center">
-                    <Button asChild variant="ghost" className="mb-8 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-xl transition-all self-start md:self-auto">
+                    <Button asChild variant="ghost" className="mb-8 text-foreground/80 hover:text-foreground hover:bg-secondary/50 rounded-xl transition-all self-start md:self-auto">
                         <Link href="/">
                             <ArrowLeft className="w-4 h-4 mr-2" />
                             Kembali
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
                         <ShieldCheck className="w-8 h-8 sm:w-10 sm:h-10" />
                     </div>
                     <h1 className="text-4xl sm:text-6xl font-black font-headline tracking-tighter mb-4 text-foreground uppercase">
-                        Kebijakan <span className="inline-block text-transparent bg-gradient-sport">Privasi</span>
+                        Kebijakan <span className="inline-block bg-gradient-sport">Privasi</span>
                     </h1>
                     <div className="inline-block mt-2 px-4 py-1.5 bg-accent/20 text-accent-foreground dark:text-accent font-bold rounded-full text-sm tracking-widest uppercase border border-accent/30 shadow-[0_0_15px_rgba(255,190,0,0.1)]">
                         Berlaku Efektif: Februari 2026
@@ -59,11 +59,11 @@ export default function PrivacyPolicyPage() {
                                     { title: "Data Akademik & Evaluasi", desc: "Riwayat presensi, metrik fisik, catatan pelatih, dan e-Rapor." },
                                     { title: "Transaksi Keuangan", desc: "Riwayat SPP & status. (Diproses pihak ketiga via PCI-DSS)." }
                                 ].map((item, i) => (
-                                    <div key={i} className="p-5 rounded-2xl bg-secondary/30 border border-secondary/50 hover-glow-sport transition-all duration-300">
+                                    <div key={i} className="p-5 rounded-2xl bg-secondary/10 border border-secondary/20 hover-glow-sport transition-all duration-300">
                                         <h4 className="font-bold text-foreground mb-2 flex items-center gap-2">
                                             <div className="w-2 h-2 rounded-full bg-accent" /> {item.title}
                                         </h4>
-                                        <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                                        <p className="text-sm text-foreground/80 leading-relaxed font-medium">{item.desc}</p>
                                     </div>
                                 ))}
                             </div>

@@ -40,15 +40,15 @@ export function Header() {
                     <div className="relative w-8 h-8 md:w-10 md:h-10 transition-transform group-hover:scale-110">
                         <Image src="/images/logo.png" alt="Logo" fill className="object-contain" />
                     </div>
-                    <span className={cn("font-headline font-black tracking-tighter uppercase hidden md:block transition-all", isScrolled ? "text-base" : "text-lg")}>
-                        KULTUR JUARA EKSKUL
+                    <span className={cn("font-headline font-black tracking-tighter uppercase hidden md:block transition-all italic", isScrolled ? "text-base" : "text-lg")}>
+                        KULTUR <span className="bg-gradient-sport">JUARA</span> EKSKUL
                     </span>
                 </Link>
 
                 {/* DESKTOP NAV - Pills */}
-                <nav className="hidden md:flex items-center gap-1 bg-secondary/50 rounded-full p-1 mx-4">
+                <nav className="hidden md:flex items-center gap-1 bg-muted rounded-full p-1 mx-4 border">
                     {navItems.map((item) => (
-                        <Button key={item.name} variant="ghost" className="rounded-full hover:bg-background hover:shadow-sm text-muted-foreground hover:text-foreground font-bold transition-all text-xs" asChild>
+                        <Button key={item.name} variant="ghost" className="rounded-full hover:bg-background hover:shadow-m3-1 text-muted-foreground hover:text-primary font-bold transition-all text-xs px-5" asChild>
                             <Link href={item.href}>{item.name}</Link>
                         </Button>
                     ))}
@@ -62,16 +62,16 @@ export function Header() {
                         </div>
                     </ClientOnly>
 
-                    <Button asChild className="rounded-full font-bold bg-primary text-primary-foreground hover:brightness-110 shadow-lg shadow-primary/20 px-6 hidden sm:flex">
+                    <Button asChild className="rounded-full font-black bg-destructive text-destructive-foreground hover:shadow-m3-2 px-8 hidden sm:flex uppercase tracking-tighter hover:scale-105 transition-all">
                         <Link href="/login">
-                            <User className="w-4 h-4 mr-2" /> Portal
+                            Portal <User className="w-4 h-4 ml-2 fill-current" />
                         </Link>
                     </Button>
 
                     {/* MOBILE TRIGGER */}
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button variant="outline" size="icon" className="rounded-full md:hidden w-10 h-10 border bg-secondary">
+                            <Button variant="outline" size="icon" className="rounded-full md:hidden w-10 h-10 border bg-muted">
                                 <Menu className="h-5 w-5" />
                             </Button>
                         </SheetTrigger>

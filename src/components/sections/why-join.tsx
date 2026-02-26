@@ -2,6 +2,7 @@
 'use client';
 
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { BrainCircuit, ShieldCheck, TrendingUp } from "lucide-react";
 
 export function WhyJoinSection() {
@@ -10,48 +11,54 @@ export function WhyJoinSection() {
             icon: ShieldCheck,
             title: "Tanpa Biaya Setup",
             desc: "Platform kami siap pakai untuk sekolah Anda tanpa investasi awal. Sistem fully-managed dari sisi IT hingga pelatih lapangan.",
-            bg: "bg-blue-500 text-white",
+            bg: "bg-destructive text-white",
+            shadow: "hover-glow-sport"
         },
         {
             icon: BrainCircuit,
             title: "Standar Diknas",
             desc: "Metrik latihan dikonversi otomatis menjadi e-Rapor resmi (Predikat & Narasi) yang diakui dan siap diintegrasikan dengan sistem sekolah.",
-            bg: "bg-yellow-400 text-black",
+            bg: "bg-accent text-accent-foreground",
+            shadow: "hover-glow-sport"
         },
         {
             icon: TrendingUp,
             title: "Transparansi Penuh",
             desc: "Portal Admin khusus untuk merekap tagihan SPP, memantau absensi pelatih via GPS, dan melihat laporan perkembangan siswa real-time.",
-            bg: "bg-primary text-black",
+            bg: "bg-primary text-primary-foreground",
+            shadow: "hover-glow-primary"
         },
     ];
 
     return (
-        <section id="why-join" className="py-24 bg-secondary/30 rounded-t-[3rem] -mt-10">
+        <section id="why-join" className="py-24 bg-card/30 rounded-t-[4rem] -mt-16 relative z-20 backdrop-blur-sm border-t border-primary/10">
             <div className="container mx-auto px-4">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-4xl md:text-5xl font-black font-headline mb-6 uppercase">
-                        Mengapa Memilih <span className="text-primary">Kultur Juara?</span>
+                <div className="text-center max-w-3xl mx-auto mb-20 text-balance">
+                    <h2 className="text-5xl md:text-6xl font-black font-headline mb-6 uppercase tracking-tighter italic">
+                        MENGAPA <span className="bg-gradient-sport">KULTUR JUARA?</span>
                     </h2>
-                    <p className="text-xl text-muted-foreground leading-relaxed font-medium">
-                        Tinggalkan cara manual. Kami mengurus operasional kegiatan ekstrakurikuler, sehingga pihak sekolah bisa fokus pada pengawasan.
+                    <p className="text-xl text-muted-foreground font-medium leading-relaxed">
+                        Tinggalkan cara manual. Kami mengurus operasional kegiatan ekstrakurikuler, sehingga pihak sekolah bisa fokus pada pengawasan strategis.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {points.map((item, idx) => (
-                        <Card key={idx} className="group relative border-none overflow-hidden rounded-[2.5rem] bg-background shadow-xl hover:-translate-y-2 transition-all duration-300">
-                            <div className={`h-3 ${item.bg.split(' ')[0]} w-full`} />
-                            <CardContent className="p-8 pt-12 relative">
-                                <div className={`w-16 h-16 rounded-2xl ${item.bg} flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-6 transition-transform`}>
-                                    <item.icon className="w-8 h-8" />
+                        <Card key={idx} className={cn(
+                            "group relative border-none overflow-hidden rounded-[3rem] bg-background shadow-m3-1 hover:shadow-m3-3 transition-all duration-300",
+                            item.shadow
+                        )}>
+                            <div className={cn("h-4 w-full", item.bg.split(' ')[0])} />
+                            <CardContent className="p-10 pt-16 relative">
+                                <div className={cn("w-20 h-20 rounded-3xl flex items-center justify-center mb-10 shadow-m3-2 transform -rotate-3 group-hover:rotate-6 transition-transform", item.bg)}>
+                                    <item.icon className="w-10 h-10" />
                                 </div>
-                                <h3 className="text-2xl font-bold font-headline mb-4">{item.title}</h3>
-                                <p className="text-muted-foreground leading-relaxed text-lg">
+                                <h3 className="text-3xl font-black font-headline mb-6 uppercase tracking-tight">{item.title}</h3>
+                                <p className="text-muted-foreground leading-relaxed text-lg font-medium">
                                     {item.desc}
                                 </p>
-                                <div className="absolute bottom-0 right-0 p-8 opacity-5">
-                                    <item.icon className="w-32 h-32" />
+                                <div className="absolute bottom-2 right-2 p-8 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity">
+                                    <item.icon className="w-48 h-48" />
                                 </div>
                             </CardContent>
                         </Card>
