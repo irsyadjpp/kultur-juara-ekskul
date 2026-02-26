@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasTenantAccess(resourceTenantId) {
+      return isSignedIn() && getUserData().tenantId == resourceTenantId;
+    }
+
+    // By default, deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      // Users can read/write their own profile
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Athletes Collection (Siswa Ekskul)
+    match /athletes/{athleteId} {
+      allow create: if hasTenantAccess(request.resource.data.tenantId);
+      allow read, update, delete: if hasTenantAccess(resource.data.tenantId);
+    }
+
+    // Parents Collection (Orang Tua Siswa)
+    match /parents/{parentId} {
+      allow create: if hasTenantAccess(request.resource.data.tenantId);
+      allow read, update, delete: if hasTenantAccess(resource.data.tenantId);
+    }
+
+    // Invoices Collection (Billing B2C/B2B)
+    match /invoices/{invoiceId} {
+      allow create: if hasTenantAccess(request.resource.data.tenantId);
+      allow read, update, delete: if hasTenantAccess(resource.data.tenantId);
+    }
+
+    // Evaluations Collection (e-Rapor)
+    match /evaluations/{evalId} {
+      allow create: if hasTenantAccess(request.resource.data.tenantId);
+      allow read, update, delete: if hasTenantAccess(resource.data.tenantId);
+    }
+
+    // Attendance Collection (Geo-tagging coaches)
+    match /attendance/{attId} {
+      allow create: if hasTenantAccess(request.resource.data.tenantId);
+      allow read, update, delete: if hasTenantAccess(resource.data.tenantId);
+    }
+  }
+}

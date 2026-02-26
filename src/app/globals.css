@@ -1,0 +1,103 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* New Light Scheme */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    
+    --primary: 349 75% 45%; /* red: #ca1f3d */
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 203 44% 95%; /* Light Sky Blue */
+    --secondary-foreground: 203 44% 30%;
+    
+    --muted: 240 5% 96.1%;
+    --muted-foreground: 240 4% 46.1%;
+    
+    --accent: 45 100% 50%; /* yellow: #ffbe00 */
+    --accent-foreground: 240 10% 3.9%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 349 75% 45%;
+    
+    --radius: 1.5rem;
+  }
+
+  .dark {
+    /* M3 Dark Scheme - Kultur Juara Red & Gold */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 349 80% 55%; /* Brighter Red */
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 203 44% 15%; /* Darker Sky Blue */
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 45 100% 50%; /* yellow: #ffbe00 */
+    --accent-foreground: 45 100% 10%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 349 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary font-body;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Material 3 Elevation */
+  .shadow-m3-1 {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  }
+  .shadow-m3-3 {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+  }
+
+  /* Gen Z / Sporty Gradients */
+  .bg-gradient-sport {
+    @apply bg-gradient-to-br from-primary via-accent to-orange-600;
+  }
+  
+  .text-outline {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+}
