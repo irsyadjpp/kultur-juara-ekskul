@@ -28,7 +28,7 @@ export function HeroSection() {
 
                     <h1 className="text-6xl sm:text-7xl md:text-8xl font-black font-headline tracking-tighter leading-[0.9] mb-6 text-foreground">
                         PLATFORM <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">EKSKUL.</span>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">EKSKUL.</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground font-medium max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
@@ -38,7 +38,7 @@ export function HeroSection() {
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                         <Button asChild size="lg" className="h-16 px-8 rounded-full text-lg font-bold shadow-xl shadow-primary/20 hover:scale-105 transition-transform bg-primary hover:bg-primary/90">
-                            <Link href="/admin">
+                            <Link href="/login">
                                 Masuk Portal <ArrowRight className="ml-2 w-5 h-5" />
                             </Link>
                         </Button>
@@ -55,10 +55,10 @@ export function HeroSection() {
                     <div className="relative aspect-[4/5] w-full max-w-md mx-auto">
                         <div className="absolute inset-0 bg-card rounded-[2.5rem] shadow-2xl rotate-3 border overflow-hidden">
                             <Image
-                                src="/images/logo.png"
+                                src="/images/gor-koni.jpg"
                                 alt="Kultur Juara Ekskul Platform"
                                 fill
-                                className="object-contain p-12 opacity-90 hover:scale-105 transition-transform duration-700"
+                                className="object-cover opacity-90 hover:scale-105 transition-transform duration-700"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 

@@ -100,3 +100,39 @@ export async function deleteAthlete(id: string) {
         return { success: false, message: "Terjadi kesalahan saat menghapus data." };
     }
 }
+
+export async function deactivateAthlete(id: string) {
+    const session = await getSession();
+    if (!session || !session.isLoggedIn || !['ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+        return { success: false, message: "Akses ditolak. Hanya Admin yang dapat menonaktifkan data atlet." };
+    }
+
+    try {
+        const docRef = adminDb.collection('athletes').doc(id);
+        const docSnap = await docRef.get();
+
+        if (!docSnap.exists) {
+            return { success: false, message: "Data atlet tidak ditemukan." };
+        }
+
+        const data = docSnap.data();
+
+        // Admin Isolation check (Tenant)
+        if (session.role !== 'SUPER_ADMIN' && data?.tenantId !== session.tenantId) {
+            return { success: false, message: "Anda tidak memiliki akses ke data sekolah ini." };
+        }
+
+        await docRef.update({
+            status_aktif: 'NON-AKTIF',
+            status: 'INACTIVE',
+            updatedAt: new Date().toISOString(),
+        });
+
+        revalidatePath('/admin/athletes/roster');
+        return { success: true, message: "Siswa berhasil dinonaktifkan." };
+
+    } catch (error) {
+        console.error("Error deactivating athlete:", error);
+        return { success: false, message: "Terjadi kesalahan saat menonaktifkan data." };
+    }
+}

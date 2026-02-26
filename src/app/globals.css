@@ -1,103 +1,149 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* New Light Scheme */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    
-    --primary: 349 75% 45%; /* red: #ca1f3d */
-    --primary-foreground: 0 0% 98%;
-    
-    --secondary: 203 44% 95%; /* Light Sky Blue */
-    --secondary-foreground: 203 44% 30%;
-    
-    --muted: 240 5% 96.1%;
-    --muted-foreground: 240 4% 46.1%;
-    
-    --accent: 45 100% 50%; /* yellow: #ffbe00 */
-    --accent-foreground: 240 10% 3.9%;
-    
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 349 75% 45%;
-    
-    --radius: 1.5rem;
-  }
+    :root {
+        /* Creative, Youth, Expressive Theme */
+        --background: 255 100% 98%;
+        /* #F6F3FF */
+        --foreground: 250 26% 14%;
+        /* #1E1B2E */
 
-  .dark {
-    /* M3 Dark Scheme - Kultur Juara Red & Gold */
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    
-    --card: 240 10% 8%;
-    --card-foreground: 0 0% 98%;
-    
-    --popover: 240 10% 8%;
-    --popover-foreground: 0 0% 98%;
-    
-    --primary: 349 80% 55%; /* Brighter Red */
-    --primary-foreground: 0 0% 98%;
-    
-    --secondary: 203 44% 15%; /* Darker Sky Blue */
-    --secondary-foreground: 0 0% 98%;
-    
-    --muted: 240 6% 12%;
-    --muted-foreground: 240 5% 65%;
-    
-    --accent: 45 100% 50%; /* yellow: #ffbe00 */
-    --accent-foreground: 45 100% 10%;
-    
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    
-    --border: 240 6% 20%;
-    --input: 240 6% 20%;
-    --ring: 349 80% 55%;
-  }
+        --card: 0 0% 100%;
+        /* #FFFFFF */
+        --card-foreground: 250 26% 14%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 250 26% 14%;
+
+        --primary: 261 49% 51%;
+        /* Vibrant Purple: #6F42C1 */
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 260 72% 65%;
+        /* Secondary: #8E63E6 */
+        --secondary-foreground: 0 0% 100%;
+
+        --muted: 255 30% 95%;
+        --muted-foreground: 250 10% 46%;
+
+        --accent: 45 100% 50%;
+        /* Kuning: #FFBE00 */
+        --accent-foreground: 250 26% 14%;
+
+        --destructive: 349 73% 46%;
+        /* Merah: #CA1F3D */
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 255 20% 90%;
+        --input: 255 20% 90%;
+        --ring: 261 49% 51%;
+        /* Purple */
+
+        --radius: 1rem;
+        /* 16px default radius for modern sporty cards */
+    }
+
+    .dark {
+        /* Creative Neon Modern Dark Scheme */
+        --background: 251 47% 11%;
+        /* #140F2A */
+        --foreground: 255 100% 98%;
+
+        --card: 254 40% 17%;
+        /* #221A3D */
+        --card-foreground: 255 100% 98%;
+
+        --popover: 254 40% 17%;
+        --popover-foreground: 255 100% 98%;
+
+        --primary: 259 100% 71%;
+        /* Brightened Purple #9B6BFF */
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 259 100% 78%;
+        /* Secondary #B28DFF */
+        --secondary-foreground: 254 40% 17%;
+
+        --muted: 254 30% 25%;
+        --muted-foreground: 254 10% 70%;
+
+        --accent: 45 100% 50%;
+        /* Kuning: #FFBE00 */
+        --accent-foreground: 45 100% 10%;
+        /* Keep dark text for a11y 4.5:1 text-on-yellow */
+
+        --destructive: 349 73% 46%;
+        /* Merah: #CA1F3D */
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 254 30% 25%;
+        --input: 254 30% 25%;
+        --ring: 259 100% 71%;
+    }
 }
 
 @layer base {
-  * {
-    border-color: hsl(var(--border));
-  }
-  body {
-    @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary font-body;
-  }
+    * {
+        border-color: hsl(var(--border));
+    }
+
+    body {
+        @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary font-body;
+    }
+
+    /* Universal Motion Transition Rule */
+    button,
+    a,
+    .card,
+    input,
+    select,
+    textarea {
+        @apply transition-all duration-200 ease-in-out;
+    }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+    .text-balance {
+        text-wrap: balance;
+    }
 
-  /* Material 3 Elevation */
-  .shadow-m3-1 {
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-  }
-  .shadow-m3-3 {
-    box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
-  }
+    /* Material 3 Elevation */
+    .shadow-m3-1 {
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
 
-  /* Gen Z / Sporty Gradients */
-  .bg-gradient-sport {
-    @apply bg-gradient-to-br from-primary via-accent to-orange-600;
-  }
-  
-  .text-outline {
-    -webkit-text-stroke: 1px currentColor;
-    color: transparent;
-  }
+    .shadow-m3-3 {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+    }
+
+    /* Playful & Creative Gradients */
+    .bg-gradient-sport {
+        background: linear-gradient(135deg, #6F42C1 0%, #FFBE00 120%);
+    }
+
+    .text-outline {
+        -webkit-text-stroke: 1px currentColor;
+        color: transparent;
+    }
+
+    /* Sporty Modern Master Brand Mechanics */
+    .hover-glow-sport {
+        transition: all 200ms ease-in-out;
+    }
+
+    .hover-glow-sport:hover {
+        box-shadow: 0 0 20px rgba(255, 190, 0, 0.15);
+        transform: translateY(-0.125rem);
+    }
+
+    .hover-glow-primary {
+        transition: all 200ms ease-in-out;
+    }
+
+    .hover-glow-primary:hover {
+        box-shadow: 0 0 20px rgba(111, 66, 193, 0.2);
+        transform: translateY(-0.125rem);
+    }
 }

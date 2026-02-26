@@ -85,30 +85,31 @@ export async function registerAthlete(prevState: any, formData: FormData) {
         }
 
         const athletesRef = adminDb.collection('athletes');
+        const tenantId = session.tenantId || 'ALL'; // Fallback if needed, though they should have one
         let generatedNIA = "";
 
         if (actionType !== 'draft') {
-            // 7. Check for Duplicates using Admin SDK
-            const emailSnapshot = await athletesRef.where('email', '==', validatedFields.data.email).get();
-            const phoneSnapshot = await athletesRef.where('phone', '==', validatedFields.data.phone).get();
-            const nikSnapshot = await athletesRef.where('nik', '==', validatedFields.data.nik).get();
+            // 7. Check for Duplicates using Admin SDK (SCOPED BY TENANT)
+            const emailSnapshot = await athletesRef.where('email', '==', validatedFields.data.email).where('tenantId', '==', tenantId).get();
+            const phoneSnapshot = await athletesRef.where('phone', '==', validatedFields.data.phone).where('tenantId', '==', tenantId).get();
+            const nikSnapshot = await athletesRef.where('nik', '==', validatedFields.data.nik).where('tenantId', '==', tenantId).get();
 
-            if (!emailSnapshot.empty) {
-                return { success: false, message: `Email ${validatedFields.data.email} sudah terdaftar.` };
+            if (validatedFields.data.email && !emailSnapshot.empty) {
+                return { success: false, message: `Email ${validatedFields.data.email} sudah terdaftar di sekolah ini.` };
             }
-            if (!phoneSnapshot.empty) {
-                return { success: false, message: `Nomor HP ${validatedFields.data.phone} sudah terdaftar.` };
+            if (validatedFields.data.phone && !phoneSnapshot.empty) {
+                return { success: false, message: `Nomor HP ${validatedFields.data.phone} sudah terdaftar di sekolah ini.` };
             }
             if (!nikSnapshot.empty) {
-                return { success: false, message: `NIK ${validatedFields.data.nik} sudah terdaftar.` };
+                return { success: false, message: `NIK ${validatedFields.data.nik} sudah terdaftar di sekolah ini.` };
             }
 
-            // 8. Handle NIA
+            // 8. Handle NIA (NISN)
             if (validatedFields.data.niaKji && validatedFields.data.niaKji.trim() !== "") {
                 generatedNIA = validatedFields.data.niaKji.trim();
-                const niaSnapshot = await athletesRef.where('niaKji', '==', generatedNIA).get();
+                const niaSnapshot = await athletesRef.where('niaKji', '==', generatedNIA).where('tenantId', '==', tenantId).get();
                 if (!niaSnapshot.empty) {
-                    return { success: false, message: `NIA ${generatedNIA} sudah digunakan oleh atlet lain.` };
+                    return { success: false, message: `NISN ${generatedNIA} sudah digunakan oleh siswa lain di sekolah ini.` };
                 }
             } else {
                 const now = new Date();
@@ -172,12 +173,40 @@ export async function registerAthlete(prevState: any, formData: FormData) {
             uploadFile(fileHealthCert, `athletes/${generatedNIA}/documents/health_${fileHealthCert?.name ?? ''}`),
         ]);
 
-        // 9.5 Generate a random 6-digit PIN for new registrations
+        // 9.5 Auto-create Parent (SPEC-MT-03) and Generate random 6-digit PIN
         const pin = Math.floor(100000 + Math.random() * 900000).toString();
+        let parentId = null;
+
+        // Find existing parent by whatsapp/phone
+        const parentPhone = validatedFields.data.fatherPhone || validatedFields.data.motherPhone;
+        if (parentPhone) {
+            const usersRef = adminDb.collection('users');
+            // Clean phone string just to be safe (remove dashes/spaces)
+            const cleanPhone = parentPhone.replace(/\D/g, '');
+            const parentSnapshot = await usersRef.where('phone', '==', cleanPhone).get();
+
+            if (parentSnapshot.empty) {
+                // Auto create B2C Parent (SPEC-MT-03)
+                const newParentRef = await usersRef.add({
+                    displayName: validatedFields.data.fatherName || validatedFields.data.motherName || 'Orang Tua Siswa',
+                    role: 'PARENT',
+                    tenantId: tenantId,
+                    phone: cleanPhone,
+                    pin: pin,
+                    createdAt: new Date().toISOString(),
+                    isAutoCreated: true // Flag to tell system this wasn't self-registered
+                });
+                parentId = newParentRef.id;
+            } else {
+                parentId = parentSnapshot.docs[0].id;
+            }
+        }
 
         // 10. Prepare Final Object
         const athleteData = {
             ...validatedFields.data,
+            tenantId: tenantId, // Multi-tenancy Isolation (SPEC-MT-01/02)
+            parentId: parentId, // Link to automatically created parent
             niaKji: generatedNIA,
             pin: pin, // Added PIN
             isActive: actionType !== 'draft',

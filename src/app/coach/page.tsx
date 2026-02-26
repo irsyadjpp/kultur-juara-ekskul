@@ -5,23 +5,31 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { calculateDistance } from '@/lib/geo-utils';
+import { calculateHaversineDistance } from '@/lib/utils/geo/haversine';
 import { AlertTriangle, CheckCircle, Loader2, MapPin, Navigation, Package } from 'lucide-react';
 import { useState } from 'react';
+
+import { clockIn } from './actions';
 
 // Mock School Facility Coordinates (e.g., Gelora Bung Karno, center)
 const SCHOOL_LAT = -6.2185;
 const SCHOOL_LON = 106.8020;
-const RADIUS_KM = 0.5; // 500 meters
+const RADIUS_KM = 0.1; // 100 meters
 
 export default function CoachDashboardPage() {
-    const [status, setStatus] = useState<'IDLE' | 'LOCATING' | 'SUCCESS' | 'FAILED'>('IDLE');
-    const [distanceKm, setDistanceKm] = useState<number | null>(null);
+
+    const [status, setStatus] = useState<'IDLE' | 'LOCATING' | 'SUBMITTING' | 'SUCCESS' | 'FAILED'>('IDLE');
+    const [distanceMeters, setDistanceMeters] = useState<number | null>(null);
+    const [accuracyMeters, setAccuracyMeters] = useState<number | null>(null);
     const [errorMsg, setErrorMsg] = useState('');
+    const [successMsg, setSuccessMsg] = useState('');
 
     // Logistics State
     const [shuttlecocksUsed, setShuttlecocksUsed] = useState('');
     const [logisticsSubmitted, setLogisticsSubmitted] = useState(false);
+
+    // Dynamic Google Maps Link
+    const googleMapsLink = `https://www.google.com/maps/dir/?api=1&destination=${SCHOOL_LAT},${SCHOOL_LON}`;
 
     const handleCheckIn = () => {
         setStatus('LOCATING');
@@ -37,23 +45,51 @@ export default function CoachDashboardPage() {
             (position) => {
                 const userLat = position.coords.latitude;
                 const userLon = position.coords.longitude;
+                const accuracy = position.coords.accuracy;
 
-                const distance = calculateDistance(userLat, userLon, SCHOOL_LAT, SCHOOL_LON);
-                setDistanceKm(distance);
+                setAccuracyMeters(Math.round(accuracy));
 
-                if (distance <= RADIUS_KM) {
-                    setStatus('SUCCESS');
-                    // In a real app, we would write to Firestore here (e.g. attendance collection)
+                // Anti-spoofing simple check: refuse extremely low accuracy
+                if (accuracy > 100) {
+                    setStatus('FAILED');
+                    setErrorMsg(`Mencari sinyal GPS yang lebih baik...`);
+                    return;
+                }
+
+                // Calculate distance using our Haversine module
+                const distance = calculateHaversineDistance(userLat, userLon, SCHOOL_LAT, SCHOOL_LON);
+                setDistanceMeters(distance);
+
+                // Validation Radius is now exactly in meters instead of decimals
+                const MAX_RADIUS_METERS = RADIUS_KM * 1000;
+
+                if (distance <= MAX_RADIUS_METERS) {
+                    setStatus('SUBMITTING');
+                    // Next step: Call Backend Server Action to verify & log attendance
+                    clockIn('mock_schedule_123', userLat, userLon, Math.round(accuracy))
+                        .then(res => {
+                            if (res.success) {
+                                setStatus('SUCCESS');
+                                setSuccessMsg(res.message);
+                            } else {
+                                setStatus('FAILED');
+                                setErrorMsg(res.message);
+                            }
+                        })
+                        .catch(e => {
+                            setStatus('FAILED');
+                            setErrorMsg("Koneksi ke server terputus.");
+                        });
                 } else {
                     setStatus('FAILED');
-                    setErrorMsg(`Anda berada ${(distance * 1000).toFixed(0)}m dari lokasi sekolah. Maksimal radius adalah ${RADIUS_KM * 1000}m.`);
+                    setErrorMsg(`Anda berada ${distance}m dari lokasi sekolah. Maksimal radius toleransi adalah ${MAX_RADIUS_METERS}m.`);
                 }
             },
             (error) => {
                 setStatus('FAILED');
-                setErrorMsg(error.message || 'Gagal mengambil koordinat GPS. Pastikan Location Services aktif.');
+                setErrorMsg(error.message || 'Gagal mengambil koordinat GPS. Pastikan Izin Lokasi aktif.');
             },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
         );
     };
 
@@ -87,9 +123,16 @@ export default function CoachDashboardPage() {
                             <div className="text-center py-4">
                                 <Navigation className="w-8 h-8 mx-auto text-muted-foreground mb-3 opacity-50" />
                                 <p className="text-sm font-medium mb-4">Pastikan Anda berada di area Sekolah sebelum melakukan Check-In.</p>
-                                <Button onClick={handleCheckIn} className="w-full rounded-xl h-12 font-bold text-md">
-                                    Mulai Geo-Location Check-In
-                                </Button>
+                                <div className="flex flex-col gap-3">
+                                    <Button onClick={handleCheckIn} className="w-full rounded-xl h-12 font-bold text-md">
+                                        Mulai Geo-Location Check-In
+                                    </Button>
+                                    <Button asChild variant="outline" className="w-full rounded-xl h-12 font-bold text-md">
+                                        <a href={googleMapsLink} target="_blank" rel="noopener noreferrer">
+                                            Buka Maps Navigasi
+                                        </a>
+                                    </Button>
+                                </div>
                             </div>
                         )}
 
@@ -97,7 +140,15 @@ export default function CoachDashboardPage() {
                             <div className="text-center py-6 flex flex-col items-center">
                                 <Loader2 className="w-10 h-10 animate-spin text-primary mb-3" />
                                 <p className="text-sm font-bold animate-pulse">Memindai Satelit GPS...</p>
-                                <p className="text-xs text-muted-foreground mt-1">Mohon tunggu, sedang menghitung kalkulasi Haversine Sphere.</p>
+                                <p className="text-xs text-muted-foreground mt-1">Mengalkulasi presisi Haversine Sphere.</p>
+                            </div>
+                        )}
+
+                        {status === 'SUBMITTING' && (
+                            <div className="text-center py-6 flex flex-col items-center">
+                                <Loader2 className="w-10 h-10 animate-spin text-purple-600 mb-3" />
+                                <p className="text-sm font-bold animate-pulse text-purple-600">Sinkronisasi Keamanan Server...</p>
+                                <p className="text-xs text-muted-foreground mt-1">Memvalidasi geofence pada Database.</p>
                             </div>
                         )}
 
@@ -105,8 +156,11 @@ export default function CoachDashboardPage() {
                             <div className="text-center py-4 text-green-700">
                                 <CheckCircle className="w-14 h-14 mx-auto mb-3" />
                                 <h3 className="font-black text-lg">Check-In Berhasil!</h3>
-                                <p className="text-sm mt-1 mb-2">Anda terdeteksi berada {(distanceKm! * 1000).toFixed(0)}m dari titik pusat.</p>
-                                <Badge className="bg-green-100 text-green-800 border-green-200">Kehadiran Tercatat</Badge>
+                                <p className="text-sm mt-1 mb-1 font-semibold">{successMsg}</p>
+                                <p className="text-xs text-green-700/60 mb-3 bg-green-50 w-max mx-auto px-2 rounded">
+                                    Jarak: {distanceMeters}m | Akurasi GPS: {accuracyMeters}m
+                                </p>
+                                <Badge className="bg-green-100 text-green-800 border-green-200 px-3 py-1">Kehadiran Tercatat</Badge>
                             </div>
                         )}
 

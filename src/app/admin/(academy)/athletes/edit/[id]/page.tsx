@@ -25,7 +25,7 @@ export default async function EditAthletePage({ params }: { params: { id: string
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
                     <h1 className="text-4xl md:text-5xl font-black font-headline uppercase tracking-tighter text-foreground">
-                        Edit <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">Data Atlet</span>
+                        Edit <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Data Atlet</span>
                     </h1>
                     <p className="text-muted-foreground mt-2 max-w-xl text-lg">
                         Perbarui data siswa.

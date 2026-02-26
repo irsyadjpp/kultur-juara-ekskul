@@ -5,9 +5,7 @@
 import Image from "next/image";
 
 const partners = [
-    { name: "Bank BJB", logo: "/logos/bjb.png", width: 100 },
-    { name: "Pocari Sweat", logo: "/logos/pocari.png", width: 140 },
-    // Mock school partners would go here
+    { name: "SMP Negeri 37 Bandung", logo: "/images/logo-smp-37.png", width: 80 }
 ];
 
 export function SponsorsSection() {

@@ -21,7 +21,7 @@ export default function RegisterAthletePage() {
                         </Badge>
                     </div>
                     <h1 className="text-4xl md:text-5xl font-black font-headline uppercase tracking-tighter text-foreground">
-                        Registrasi <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">Siswa Baru</span>
+                        Registrasi <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Siswa Baru</span>
                     </h1>
                     <p className="text-muted-foreground mt-2 max-w-xl text-lg">
                         Formulir untuk mendata siswa baru secara manual di Kultur Juara Ekskul.

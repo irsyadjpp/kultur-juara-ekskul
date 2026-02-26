@@ -28,7 +28,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { deleteAthlete, submitDraft } from "./actions";
+import { deactivateAthlete, deleteAthlete, submitDraft } from "./actions";
 
 // Define the type for an athlete based on Firestore data
 interface Athlete {
@@ -133,6 +133,35 @@ export default function AthleteRosterPage() {
             }
         } catch (error) {
             toast({ title: "Error", description: "Gagal submit draft.", variant: "destructive" });
+        }
+    };
+
+
+    const handleDeactivate = async (id: string, name: string) => {
+        const confirm = window.confirm(`Yakin ingin menonaktifkan siswa "${name}"? Siswa yang dinonaktifkan tidak akan menerima tagihan bulan berikutnya.`);
+        if (!confirm) return;
+
+        try {
+            const result = await deactivateAthlete(id);
+            if (result.success) {
+                toast({
+                    title: "Berhasil",
+                    description: result.message,
+                    className: "bg-green-600 text-white",
+                });
+            } else {
+                toast({
+                    title: "Gagal",
+                    description: result.message,
+                    variant: "destructive",
+                });
+            }
+        } catch (error) {
+            toast({
+                title: "Error",
+                description: "Terjadi kesalahan saat menonaktifkan data.",
+                variant: "destructive",
+            });
         }
     };
 
@@ -320,6 +349,14 @@ export default function AthleteRosterPage() {
                                                             <DropdownMenuItem onClick={() => router.push(`/admin/athletes/edit/${athlete.id}`)}>
                                                                 <Pencil className="mr-2 h-4 w-4" /> Edit Data
                                                             </DropdownMenuItem>
+                                                            {athlete.status_aktif !== 'NON-AKTIF' && (
+                                                                <DropdownMenuItem
+                                                                    className="text-orange-600 focus:text-orange-600 focus:bg-orange-50"
+                                                                    onClick={() => handleDeactivate(athlete.id, athlete.fullName)}
+                                                                >
+                                                                    <UserX className="mr-2 h-4 w-4" /> Nonaktifkan Siswa
+                                                                </DropdownMenuItem>
+                                                            )}
                                                             <DropdownMenuSeparator />
                                                             <DropdownMenuItem
                                                                 className="text-red-600 focus:text-red-600 focus:bg-red-50"

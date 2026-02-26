@@ -18,10 +18,11 @@ export function Footer() {
                     <div>
                         <h3 className="font-headline text-lg font-bold mb-4 text-primary">Tautan Penting</h3>
                         <ul className="space-y-2 text-muted-foreground">
-                            <li><Link href="/about" className="hover:text-primary transition-colors">Tentang Ekskul</Link></li>
-                            <li><Link href="/#programs" className="hover:text-primary transition-colors">Fitur Platform</Link></li>
-                            <li><Link href="/admin" className="hover:text-primary transition-colors">Portal Admin</Link></li>
+                            <li><Link href="/admin/dashboard" className="hover:text-primary transition-colors">Portal Admin Sekolah</Link></li>
+                            <li><Link href="/coach" className="hover:text-primary transition-colors">Portal Pelatih</Link></li>
                             <li><Link href="/parents/dashboard" className="hover:text-primary transition-colors">Portal Orang Tua</Link></li>
+                            <li><Link href="/privacy" className="hover:text-primary transition-colors">Kebijakan Privasi</Link></li>
+                            <li><Link href="/terms" className="hover:text-primary transition-colors">Syarat & Ketentuan</Link></li>
                         </ul>
                     </div>
                     {/* Kolom 3: Kontak */}
@@ -43,8 +44,13 @@ export function Footer() {
                         </ul>
                     </div>
                 </div>
-                <div className="mt-12 pt-8 border-t text-center">
-                    <p className="mt-8 text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Kultur Juara Ekskul. All Rights Reserved.</p>
+                <div className="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Kultur Juara Ekskul. All Rights Reserved.</p>
+                    <div className="flex gap-4 text-sm text-muted-foreground">
+                        <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+                        <span>&middot;</span>
+                        <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
+                    </div>
                 </div>
             </div>
         </footer>
