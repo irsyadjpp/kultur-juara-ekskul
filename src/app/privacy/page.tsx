@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
                         <ShieldCheck className="w-8 h-8 sm:w-10 sm:h-10" />
                     </div>
                     <h1 className="text-4xl sm:text-6xl font-black font-headline tracking-tighter mb-4 text-foreground uppercase">
-                        Kebijakan <span className="text-transparent bg-clip-text bg-gradient-sport drop-shadow-sm">Privasi</span>
+                        Kebijakan <span className="inline-block text-transparent bg-gradient-sport">Privasi</span>
                     </h1>
                     <div className="inline-block mt-2 px-4 py-1.5 bg-accent/20 text-accent-foreground dark:text-accent font-bold rounded-full text-sm tracking-widest uppercase border border-accent/30 shadow-[0_0_15px_rgba(255,190,0,0.1)]">
                         Berlaku Efektif: Februari 2026
